@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Sử Dụng Git Cơ Bản</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f8fafc;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+        h1 {
+            color: #0f172a;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        h1 ::before {
+            content: "🪵";
+            margin-right: 12px;
+            font-size: 26px;
+        }
+        p.subtitle {
+            color: #64748b;
+            font-size: 16px;
+        }
+        h2 {
+            color: #0284c7;
+            font-size: 20px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-left: 12px;
+            border-left: 4px solid #0284c7;
+            font-weight: 600;
+        }
+        h3 {
+            color: #1e293b;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 15px;
+            font-size: 15px;
+            text-align: justify;
+        }
+        /* Git Workflow Visualization */
+        .workflow-container {
+            display: table;
+            width: 100%;
+            margin: 25px 0;
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .workflow-step {
+            display: table-cell;
+            width: 25%;
+            padding: 10px;
+            vertical-align: middle;
+        }
+        .workflow-box {
+            background: #ffffff;
+            padding: 12px 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .step-wd { color: #e11d48; border-color: #fecdd3; }
+        .step-sa { color: #d97706; border-color: #fef3c7; }
+        .step-lr { color: #2563eb; border-color: #dbeafe; }
+        .step-rr { color: #16a34a; border-color: #dcfce7; }
+        
+        .workflow-arrow {
+            display: table-cell;
+            width: 5%;
+            vertical-align: middle;
+            font-size: 16px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        /* Code Block Styling */
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        code {
+            font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+        }
+        .comment {
+            color: #64748b;
+            font-style: italic;
+        }
+        
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Callout Box */
+        .callout {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .callout-title {
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .callout-content {
+            font-size: 14px;
+            color: #334155;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Hướng Dẫn Sử Dụng Git Cơ Bản</h1>
+        <p class="subtitle">Tài liệu tra cứu nhanh quy trình làm việc và các lệnh Git thông dụng dành cho lập trình viên.</p>
+    </header>
+
+    <section>
+        <h2>1. Git Lành Gì & Mô Hình Hoạt Động</h2>
+        <p>Git là hệ thống quản lý phiên bản phân tán (Distributed Version Control System). Thay vì chỉ lưu trữ lịch sử mã nguồn ở một máy chủ trung tâm, Git cho phép mỗi lập trình viên sở hữu một bản sao hoàn chỉnh (Clone) của toàn bộ kho lưu trữ ngay trên máy cá nhân.</p>
+        
+        <p>Kiến trúc của Git phân tách mã nguồn qua 4 vùng không gian lưu trữ chính giúp kiểm soát chặt chẽ trạng thái của từng dòng code:</p>
+        
+        <div class="workflow-container">
+            <div class="workflow-step">
+                <div class="workflow-box step-wd">Working Directory<br><span style="font-size:11px; font-weight:normal; color:#64748b;">Thư mục làm việc</span></div>
+            </div>
+            <div class="workflow-arrow">&rarr;</div>
+            <div class="workflow-step">
+                <div class="workflow-box step-sa">Staging Area<br><span style="font-size:11px; font-weight:normal; color:#64748b;">Khu vực chờ</span></div>
+            </div>
+            <div class="workflow-arrow">&rarr;</div>
+            <div class="workflow-step">
+                <div class="workflow-box step-lr">Local Repository<br><span style="font-size:11px; font-weight:normal; color:#64748b;">Kho lưu trữ máy cục bộ</span></div>
+            </div>
+            <div class="workflow-arrow">&rarr;</div>
+            <div class="workflow-step">
+                <div class="workflow-box step-rr">Remote Repository<br><span style="font-size:11px; font-weight:normal; color:#64748b;">Kho lưu trữ đám mây</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Cấu Hình Ban Đầu</h2>
+        <p>Trước khi bắt đầu thực hiện các commit, bạn cần thiết lập danh tính của mình để định danh tác giả trong lịch sử thay đổi của dự án.</p>
+        <pre><span class="comment"># Cấu hình tên hiển thị toàn cục</span>
+git config --global user.name "Tên Của Bạn"
+
+<span class="comment"># Cấu hình email toàn cục</span>
+git config --global user.email "email_cua_ban@example.com"
+
+<span class="comment"># Kiểm tra lại cấu hình đã thiết lập</span>
+git config --list</pre>
+    </section>
+
+    <section>
+        <h2>3. Khởi Tạo Và Lấy Dự Án</h2>
+        <p>Để bắt đầu quản lý một thư mục bằng Git hoặc sao chép một dự án có sẵn từ các nền tảng như GitHub, GitLab:</p>
+        <pre><span class="comment"># Trường hợp 1: Khởi tạo một Git repository mới tại thư mục hiện tại</span>
+git init
+
+<span class="comment"># Trường hợp 2: Sao chép một repository từ xa về máy tính cục bộ</span>
+git clone &lt;url-kho-luu-tru-tu-xa&gt;</pre>
+    </section>
+
+    <section>
+        <h2>4. Chu Trình Lưu Trữ Mã Nguồn Hàng Ngày</h2>
+        <p>Đây là chu trình lặp đi lặp lại liên tục của mọi lập trình viên trong quá trình phát triển tính năng hoặc sửa lỗi phần mềm.</p>
+        
+        <h3>Bước 1: Kiểm tra trạng thái thay đổi</h3>
+        <p>Dùng để biết file nào vừa được sửa, file nào chưa được theo dõi (untracked).</p>
+        <pre>git status</pre>
+
+        <h3>Bước 2: Đưa thay đổi vào vùng chờ (Staging Area)</h3>
+        <p>Chuẩn bị các file sẵn sàng cho việc đóng gói phiên bản.</p>
+        <pre><span class="comment"># Thêm một file cụ thể</span>
+git add ten_file.c
+
+<span class="comment"># Thêm toàn bộ các file có sự thay đổi trong thư mục</span>
+git add .</pre>
+
+        <h3>Bước 3: Ghi lại lịch sử (Commit)</h3>
+        <p>Đóng gói và lưu trữ vĩnh viễn ảnh chụp mã nguồn tại thời điểm hiện tại vào Local Repo.</p>
+        <pre>git commit -m "Mô tả ngắn gọn, rõ ràng về thay đổi vừa thực hiện"</pre>
+
+        <h3>Bước 4: Đồng bộ lên Remote Repository</h3>
+        <p>Đẩy toàn bộ commit ở máy cục bộ lên kho chứa chung trên đám mây để chia sẻ với đội ngũ làm việc.</p>
+        <pre>git push origin &lt;ten-nhanh&gt;</pre>
+    </section>
+
+    <section>
+        <h2>5. Quản Lý Nhánh (Branching)</h2>
+        <p>Nhánh giúp bạn tách biệt hoàn toàn luồng phát triển tính năng mới ra khỏi luồng mã nguồn đang chạy ổn định (thường là nhánh <code>main</code> hoặc <code>master</code>).</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Lệnh Git</th>
+                    <th>Chức năng giải thích</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>git branch</code></td>
+                    <td>Liệt kê tất cả các nhánh hiện có ở máy cục bộ.</td>
+                </tr>
+                <tr>
+                    <td><code>git branch &lt;ten-nhanh&gt;</code></td>
+                    <td>Tạo một nhánh mới có tên chỉ định từ vị trí hiện tại.</td>
+                </tr>
+                <tr>
+                    <td><code>git checkout &lt;ten-nhanh&gt;</code><br>hoặc <code>git switch &lt;ten-nhanh&gt;</code></td>
+                    <td>Chuyển không gian làm việc sang nhánh được chỉ định.</td>
+                </tr>
+                <tr>
+                    <td><code>git checkout -b &lt;ten-nhanh&gt;</code></td>
+                    <td>Lệnh tắt: Vừa tạo nhánh mới vừa chuyển ngay sang nhánh đó.</td>
+                </tr>
+                <tr>
+                    <td><code>git merge &lt;ten-nhanh&gt;</code></td>
+                    <td>Gộp mã nguồn từ nhánh chỉ định vào nhánh hiện tại bạn đang đứng.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>6. Cập Nhật & Giải Quyết Xung Đột (Conflict)</h2>
+        <p>Khi làm việc nhóm, trước khi bắt đầu viết code mới, bạn luôn cần lấy mã nguồn mới nhất mà đồng nghiệp đã đẩy lên:</p>
+        <pre>git pull origin &lt;ten-nhanh&gt;</pre>
+        
+        <div class="callout">
+            <div class="callout-title">💡 Lưu ý quan trọng về Xung đột (Merge Conflict):</div>
+            <div class="callout-content">
+                Xung đột xảy ra khi hai người cùng sửa một dòng trên cùng một file và gộp vào nhau. Khi gặp xung đột, Git sẽ đánh dấu vị trí lỗi trong file. Bạn cần mở file đó ra, thảo luận với đồng nghiệp để chọn giữ lại đoạn code đúng, xóa các ký tự đánh dấu của Git (<code>&lt;&lt;&lt;&lt;&lt;&lt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), sau đó thực hiện lại các lệnh <code>git add</code> và <code>git commit</code> để hoàn tất việc gộp nhánh.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Tài liệu Hướng Dẫn Sử Dụng Git Cơ Bản | Chúc bạn quản lý mã nguồn hiệu quả!</p>
+    </footer>
+</div>
+
+</body>
